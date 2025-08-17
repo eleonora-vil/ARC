@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+:root {
+  --background: oklch(1 0 0); /* White background */
+  --foreground: oklch(0.05 0 0); /* Very dark gray for primary text */
+  --card: oklch(0.97 0 0); /* Light gray for cards */
+  --card-foreground: oklch(0 0 0); /* Black text on cards */
+  --popover: oklch(1 0 0); /* White for popovers */
+  --popover-foreground: oklch(0.05 0 0); /* Very dark gray text in popovers */
+  --primary: oklch(0.205 0 0); /* Deep gray primary color */
+  --primary-foreground: oklch(1 0 0); /* White text on primary */
+  --secondary: oklch(0.646 0.222 285.8); /* Purple accent color */
+  --secondary-foreground: oklch(1 0 0); /* White text on secondary */
+  --muted: oklch(0.556 0 0); /* Gray for muted text */
+  --muted-foreground: oklch(0.05 0 0); /* Dark gray text on muted */
+  --accent: oklch(0.646 0.222 285.8); /* Purple accent */
+  --accent-foreground: oklch(1 0 0); /* White text on accent */
+  --destructive: oklch(0.811 0.286 26.6); /* Red for destructive actions */
+  --destructive-foreground: oklch(
+    0.05 0 0
+  ); /* Very dark gray text on destructive */
+  --border: oklch(0.95 0 0); /* Very light gray border */
+  --input: oklch(0.95 0 0); /* Very light gray input background */
+  --ring: oklch(0.205 0 0); /* Deep gray ring color */
+  --radius: 0.5rem;
+  --chart-1: oklch(0.646 0.222 285.8);
+  --chart-2: oklch(0.811 0.286 26.6);
+  --chart-3: oklch(0.669 0.22 173);
+  --chart-4: oklch(0.724 0.17 101);
+  --chart-5: oklch(0.59 0.233 346.9);
+}
+.dark {
+  --background: oklch(0.145 0 0); /* Nền tối */
+  --foreground: oklch(0.95 0 0); /* Chữ màu trắng sáng */
+  --card: oklch(0.12 0 0); /* Thẻ màu tối hơn */
+  --card-foreground: oklch(0.99 0 0); /* Chữ màu trắng sáng trên thẻ */
+  --popover: oklch(0.145 0 0); /* Popover màu tối */
+  --popover-foreground: oklch(0.95 0 0); /* Chữ màu trắng sáng trên popover */
+  --primary: oklch(0.95 0 0); /* Màu chính sáng */
+  --primary-foreground: oklch(0 0 0); /* Chữ màu đen trên màu chính */
+  --secondary: oklch(0.51 0.284 290.3); /* Màu phụ tối */
+  --secondary-foreground: oklch(0.95 0 0); /* Chữ màu trắng sáng trên màu phụ */
+  --muted: oklch(0.85 0 0); /* Màu mờ tối */
+  --muted-foreground: oklch(0.85 0 0); /* Chữ mờ sáng hơn */
+  --accent: oklch(0.51 0.284 290.3); /* Màu nhấn tối */
+  --accent-foreground: oklch(0.95 0 0); /* Chữ màu trắng sáng trên màu nhấn */
+  --destructive: oklch(0.536 0.352 26.6); /* Màu hủy bỏ tối */
+  --destructive-foreground: oklch(
+    0.95 0 0
+  ); /* Chữ màu trắng sáng trên màu hủy bỏ */
+  --border: oklch(0.2 0 0); /* Viền màu tối */
+  --input: oklch(0.2 0 0); /* Ô nhập liệu màu tối */
+  --ring: oklch(0.95 0 0); /* Vòng sáng */
+  --chart-1: oklch(0.646 0.222 285.8);
+  --chart-2: oklch(0.811 0.286 26.6);
+  --chart-3: oklch(0.669 0.22 173);
+  --chart-4: oklch(0.724 0.17 101);
+  --chart-5: oklch(0.59 0.233 346.9);
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
